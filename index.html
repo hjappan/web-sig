@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="WebGIS persebaran fasilitas dan tenaga kesehatan di 21 kecamatan Kabupaten Pati. Dataset QGIS edisi Juli 2026.">
+  <meta name="theme-color" content="#14532D">
+  <title>SIG KESEHATAN KABUPATEN PATI</title>
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+  <script defer src="js/data.js"></script>
+  <script defer src="js/navigation.js"></script>
+  <script defer src="js/statistics.js"></script>
+  <script defer src="js/export.js"></script>
+  <script defer src="js/table.js"></script>
+  <script defer src="js/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Langsung ke konten</a>
+  <div class="topbar">
+    <div class="container">
+      <span class="topbar-left">Studi Kasus Sistem Informasi Geografis <span class="topbar-extra">| Kabupaten Pati, Jawa Tengah</span></span>
+      <span class="topbar-meta"><i class="fa-regular fa-calendar" aria-hidden="true"></i> Juli 2026</span>
+    </div>
+  </div>
+  <header class="site-header">
+    <nav class="navbar container" aria-label="Navigasi utama">
+      <a class="brand" href="#beranda" aria-label="SIG Kesehatan Kabupaten Pati — Beranda">
+        <span class="brand-logos">
+          <span class="logo-slot" data-logo="assets/images/logo-pati.png" data-alt="Lambang Kabupaten Pati"><span class="logo-fallback" title="Logo Pati belum ditambahkan">PATI</span></span>
+          <span class="logo-slot" data-logo="assets/images/logo-bakti-husada.png" data-alt="Lambang Bakti Husada"><span class="logo-fallback" title="Logo Bakti Husada belum ditambahkan">BH</span></span>
+        </span>
+        <span class="brand-text"><strong>SIG KESEHATAN</strong><span>KABUPATEN PATI</span></span>
+      </a>
+      <div id="nav-backdrop" class="nav-backdrop" aria-hidden="true"></div>
+      <div class="nav-links" id="nav-links">
+        <a href="#beranda" class="is-active" aria-current="page">Beranda</a>
+        <a href="#latar-belakang">Latar Belakang</a>
+        <a href="#peta">Peta</a>
+        <a href="#analisis">Analisis</a>
+        <a href="#data">Data</a>
+        <a href="#metodologi">Metodologi</a>
+        <a href="#tim">Tim</a>
+        <a href="#kontak">Kontak</a>
+      </div>
+      <div class="nav-actions">
+        <button class="icon-btn" type="button" id="theme-toggle" aria-label="Aktifkan mode gelap" aria-pressed="false"><i class="fa-regular fa-moon" aria-hidden="true"></i></button>
+        <a class="btn btn-primary btn-sm" href="#peta">Buka Peta <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+        <button class="icon-btn nav-toggle" type="button" id="nav-toggle" aria-label="Buka menu navigasi" aria-controls="nav-links" aria-expanded="false"><i class="fa-solid fa-bars" aria-hidden="true"></i></button>
+      </div>
+    </nav>
+  </header>
+  <main id="main">
+    <noscript><p class="note warn container">Aktifkan JavaScript untuk melihat dataset, grafik, dan menggunakan fitur interaktif. Peta tetap dapat dibuka melalui peta/index.html.</p></noscript>
+    <p id="app-error" class="alert err container" role="alert"></p>
+
+    <section id="beranda" class="hero" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <p class="eyebrow">WebGIS · Analisis Spasial</p>
+          <h1 id="hero-title">Informasi Geografis Kesehatan <span class="hero-place">Kabupaten Pati</span></h1>
+          <p class="lead">Sistem Informasi Geografis Persebaran Fasilitas dan Tenaga Kesehatan Kabupaten Pati.</p>
+          <p class="muted">Kenali persebaran tenaga kesehatan, bandingkan antar-kecamatan, dan telusuri data dalam satu ruang informasi yang terbuka.</p>
+          <form id="hero-detail-form" class="hero-select">
+            <label for="hero-kecamatan">Mulai dari kecamatan Anda</label>
+            <div class="hero-select-row">
+              <select id="hero-kecamatan" class="select" required><option value="">Pilih kecamatan…</option></select>
+              <button type="submit" class="btn btn-primary">Lihat Detail <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+            </div>
+          </form>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#peta"><i class="fa-regular fa-map" aria-hidden="true"></i> Jelajahi Peta</a>
+            <a class="btn btn-outline" href="#data">Lihat Data <i class="fa-solid fa-arrow-down" aria-hidden="true"></i></a>
+          </div>
+          <p class="hero-note"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> Dataset Juli 2026 · Analisis deskriptif · Bukan portal resmi pemerintah.</p>
+        </div>
+        <aside class="card hero-card reveal reveal-delay-1" aria-labelledby="composition-title">
+          <div class="card-head"><span class="card-label"><i class="fa-solid fa-chart-simple" aria-hidden="true"></i> Ringkasan Kabupaten</span><span class="badge gold">Juli 2026</span></div>
+          <h2 id="composition-title">Komposisi tenaga kesehatan</h2>
+          <p class="muted">Proporsi setiap profesi dari total tenaga dalam dataset.</p>
+          <div id="hero-composition"></div>
+          <div class="hero-card-foot">
+            <span class="eyebrow">Total tenaga terbanyak</span>
+            <strong id="hero-high-name">—</strong>
+            <p class="muted" id="hero-high-detail">Menyiapkan ringkasan…</p>
+          </div>
+          <a class="text-link" href="#analisis">Baca analisis selengkapnya <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+        </aside>
+      </div>
+    </section>
+
+    <section id="latar-belakang" aria-labelledby="background-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">01 / Latar Belakang</p>
+          <h2 id="background-title">Memahami data.<br>Melihat persebarannya.</h2>
+          <p>Data kesehatan lebih mudah ditelusuri ketika disajikan menurut wilayah. Studi ini merangkum tenaga medis, perawat, bidan, tenaga farmasi, dan klinik pada tingkat kecamatan di Kabupaten Pati.</p>
+        </div>
+        <div class="stat-strip" id="background-counters" aria-label="Ringkasan dataset"></div>
+        <h3 class="subsection-title">Tujuan penelitian</h3>
+        <div class="grid grid-3 reveal">
+          <article class="card tujuan-card"><span class="num">01</span><h3>Menyajikan persebaran</h3><p>Menyiapkan informasi per kecamatan sebagai dasar integrasi peta kesehatan berbasis data atribut QGIS.</p></article>
+          <article class="card tujuan-card"><span class="num">02</span><h3>Membaca variasi wilayah</h3><p>Membandingkan jumlah tenaga dan klinik serta menggambarkan hubungan keduanya secara statistik deskriptif.</p></article>
+          <article class="card tujuan-card"><span class="num">03</span><h3>Membuka akses informasi</h3><p>Menyediakan tabel, grafik, dan ekspor data yang dapat ditelusuri kembali tanpa menambah asumsi di luar dataset.</p></article>
+        </div>
+        <h3 class="subsection-title">Parameter pengamatan</h3>
+        <div class="parameter-grid" id="parameter-cards"></div>
+        <p class="note"><i class="fa-solid fa-circle-info" aria-hidden="true"></i><span>Total tenaga hanya menjumlahkan medis, perawat, bidan, dan farmasi. Klinik dihitung terpisah sebagai fasilitas. Dataset tidak memuat penduduk, kapasitas layanan, atau kebutuhan kesehatan wilayah.</span></p>
+      </div>
+    </section>
+
+    <section id="peta" class="section--alt" aria-labelledby="map-title">
+      <div class="container">
+        <div class="section-head reveal"><p class="eyebrow">02 / Peta Interaktif</p><h2 id="map-title">Peta Persebaran Kesehatan Kabupaten Pati</h2><p>Peta interaktif hasil ekspor QGIS2web dari layer batas kecamatan. Gunakan kontrol layer, pencarian, dan popup untuk menelusuri data per wilayah.</p></div>
+        <div class="card map-panel">
+          <form class="map-toolbar" id="map-filters" aria-describedby="map-filter-note">
+            <div class="field"><label for="map-kecamatan">Kecamatan</label><select class="select" id="map-kecamatan"><option value="">Semua kecamatan</option></select></div>
+            <div class="field"><label for="map-facility">Jenis Fasilitas</label><select class="select" id="map-facility"><option value="">Semua fasilitas</option><option value="klinik">Klinik</option></select></div>
+            <div class="field"><label for="map-profession">Tenaga Kesehatan</label><select class="select" id="map-profession"><option value="">Semua kategori</option><option value="medis">Medis</option><option value="perawat">Perawat</option><option value="bidan">Bidan</option><option value="farmasi">Farmasi</option></select></div>
+            <button type="reset" class="btn btn-outline"><i class="fa-solid fa-rotate-left" aria-hidden="true"></i> Reset</button>
+          </form>
+          <p class="note" id="map-filter-note" role="status"><i class="fa-solid fa-circle-info" aria-hidden="true"></i><span>Filter terhubung ke peta: pilih kecamatan untuk memperbesar wilayah, atau pilih fasilitas/tenaga untuk menampilkan layer terkait. Reset mengembalikan tampilan penuh.</span></p>
+          <div class="map-iframe-wrap"><iframe id="map-frame" src="peta/index.html" title="Peta interaktif SIG kesehatan Kabupaten Pati" loading="lazy"></iframe></div>
+          <div class="map-caption"><span><i class="fa-regular fa-map" aria-hidden="true"></i> Peta aktif · ekspor QGIS2web</span><a class="text-link" href="peta/index.html" target="_blank" rel="noopener">Buka peta layar penuh <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="analisis" aria-labelledby="analysis-title">
+      <div class="container">
+        <div class="section-head reveal"><p class="eyebrow">03 / Analisis Statistik</p><h2 id="analysis-title">Angka di balik persebaran</h2><p>Ringkasan dan perbandingan dihitung otomatis dari dataset yang sama. Semua grafik merepresentasikan satu edisi data, bukan perubahan waktu.</p></div>
+        <div class="kpi-grid">
+          <article class="card kpi"><div class="label">Cakupan kecamatan</div><div class="value" id="kpi-kecamatan">—</div><div class="hint">Fitur dalam layer QGIS</div></article>
+          <article class="card kpi"><div class="label">Total tenaga</div><div class="value" id="kpi-tenaga">—</div><div class="hint">Empat kategori profesi</div></article>
+          <article class="card kpi accent"><div class="label">Rata-rata tenaga</div><div class="value" id="kpi-avg">—</div><div class="hint">Per kecamatan</div></article>
+          <article class="card kpi"><div class="label">Total klinik</div><div class="value" id="kpi-klinik">—</div><div class="hint">Fasilitas, bukan tenaga</div></article>
+        </div>
+        <div class="analysis-tools"><a class="text-link" href="#data">Lihat angka dalam tabel <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a><label class="small"><input id="chart-texture" type="checkbox"> Gunakan pola grafik (aksesibilitas/cetak)</label></div>
+        <p class="note warn"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>Verifikasi sumber: jumlah perawat Margorejo (325) <strong>perlu diperiksa kembali</strong>. Nilai tetap dipakai tanpa koreksi dalam seluruh perhitungan.</span></p>
+        <div class="chart-grid">
+          <article class="card chart-panel span-2">
+            <div class="card-head"><div><h3>Klinik dan tenaga kesehatan</h3><p class="sub">Satu titik = satu kecamatan · x = klinik · y = total tenaga</p></div><span class="badge">Deskriptif</span></div>
+            <div class="chart-box tall"><canvas id="chart-scatter" role="img" aria-label="Diagram pencar klinik dan total tenaga kesehatan. Data lengkap tersedia pada bagian Data.">Grafik memerlukan JavaScript. Lihat tabel data.</canvas></div>
+            <div class="corr-badges"><span class="badge green" id="corr-r">—</span><span class="badge" id="corr-r2">—</span><span class="badge gold" id="corr-equation">—</span></div>
+            <p class="chart-note"><strong id="corr-strength"></strong>. Korelasi dan regresi bersifat deskriptif, bukan sebab-akibat. Kecamatan Pati memiliki nilai jauh lebih besar dan sangat memengaruhi hasil. Persamaan regresi bukan model untuk menetapkan kebutuhan layanan.</p>
+            <p id="corr-without-pati" class="small muted"></p>
+          </article>
+          <article class="card chart-panel"><h3>Total tenaga per kecamatan</h3><p class="sub">Medis + perawat + bidan + farmasi</p><div class="chart-scroll"><div class="chart-box wide-chart"><canvas id="chart-tenaga" role="img" aria-label="Diagram batang total tenaga kesehatan per kecamatan; angka tersedia pada tabel data."></canvas></div></div></article>
+          <article class="card chart-panel"><h3>Klinik per kecamatan</h3><p class="sub">Jumlah fasilitas dalam dataset</p><div class="chart-scroll"><div class="chart-box wide-chart"><canvas id="chart-klinik" role="img" aria-label="Diagram batang jumlah klinik per kecamatan; angka tersedia pada tabel data."></canvas></div></div></article>
+          <article class="card chart-panel"><h3>Komposisi tenaga kesehatan</h3><p class="sub">Kontribusi setiap profesi terhadap total kabupaten</p><div class="chart-box"><canvas id="chart-composition" role="img" aria-label="Diagram doughnut komposisi medis, perawat, bidan, dan farmasi."></canvas></div><ul id="composition-legend" class="composition-legend"></ul></article>
+          <article class="card chart-panel"><h3>Komposisi tiap kecamatan</h3><p class="sub">Batang bertumpuk menurut profesi · jumlah tenaga</p><div class="chart-scroll"><div class="chart-box tall wide-chart"><canvas id="chart-stacked" role="img" aria-label="Diagram batang bertumpuk empat profesi per kecamatan; rincian tersedia pada tabel data."></canvas></div></div></article>
+          <article class="card chart-panel span-2"><h3>Ranking total tenaga kesehatan</h3><p class="sub">Urutan menurun · klik batang untuk membuka detail kecamatan</p><div class="chart-box ranking-chart"><canvas id="chart-ranking" role="img" aria-label="Ranking seluruh kecamatan menurut total tenaga kesehatan, dari tertinggi ke terendah."></canvas></div></article>
+          <article class="card chart-panel span-2">
+            <div class="card-head"><div><h3>Top 5 &amp; Bottom 5</h3><p>Perbandingan jumlah, bukan penilaian kualitas layanan.</p></div></div>
+            <div class="rank-tabs" role="tablist" aria-label="Kategori ranking">
+              <button class="rank-tab" type="button" role="tab" id="rank-total" data-category="total" aria-selected="true" aria-controls="rank-panel">Total Tenaga</button>
+              <button class="rank-tab" type="button" role="tab" id="rank-medis" data-category="medis" aria-selected="false" aria-controls="rank-panel" tabindex="-1">Medis</button>
+              <button class="rank-tab" type="button" role="tab" id="rank-perawat" data-category="perawat" aria-selected="false" aria-controls="rank-panel" tabindex="-1">Perawat</button>
+              <button class="rank-tab" type="button" role="tab" id="rank-bidan" data-category="bidan" aria-selected="false" aria-controls="rank-panel" tabindex="-1">Bidan</button>
+              <button class="rank-tab" type="button" role="tab" id="rank-farmasi" data-category="farmasi" aria-selected="false" aria-controls="rank-panel" tabindex="-1">Farmasi</button>
+              <button class="rank-tab" type="button" role="tab" id="rank-klinik" data-category="klinik" aria-selected="false" aria-controls="rank-panel" tabindex="-1">Klinik</button>
+            </div>
+            <div id="rank-panel" role="tabpanel" aria-labelledby="rank-total" tabindex="0"><div class="rank-cols"><div class="rank-col"><h4>5 jumlah tertinggi</h4><ol class="rank-list" id="top-five"></ol></div><div class="rank-col"><h4>5 jumlah terendah</h4><ol class="rank-list" id="bottom-five"></ol></div></div></div>
+            <p class="chart-note">Jika nilainya sama, urutan nama kecamatan digunakan sebagai pemecah seri. Lima yang ditampilkan tidak mencakup seluruh kecamatan yang mungkin memiliki nilai seri.</p>
+          </article>
+          <article class="card chart-panel span-2 historical-empty"><span class="param-icon"><i class="fa-solid fa-chart-line" aria-hidden="true"></i></span><div><h3>Tren Tahunan</h3><p class="muted">Data historis belum tersedia.</p><p class="small muted">Grafik tren akan ditambahkan setelah tersedia dataset lintas tahun yang dapat dibandingkan.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="data" class="section--alt" aria-labelledby="data-title">
+      <div class="container">
+        <div class="section-head reveal"><p class="eyebrow">04 / Data Atribut</p><h2 id="data-title">Telusuri data kecamatan</h2><p>Cari, urutkan, atau unduh data. Klik baris atau tekan Enter pada baris untuk melihat perbandingan dengan rata-rata kecamatan.</p></div>
+        <div class="data-toolbar">
+          <div class="search-field"><label class="sr-only" for="data-search">Cari nama kecamatan</label><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><input id="data-search" type="search" placeholder="Cari nama kecamatan…" autocomplete="off"></div>
+          <div><label class="sr-only" for="data-filter-kecamatan">Filter kecamatan</label><select class="select" id="data-filter-kecamatan"><option value="">Semua kecamatan</option></select></div>
+          <div class="data-actions"><button class="btn btn-outline" id="export-csv" type="button"><i class="fa-solid fa-download" aria-hidden="true"></i> Ekspor CSV</button><button class="btn btn-outline" id="print-data" type="button"><i class="fa-solid fa-print" aria-hidden="true"></i> Cetak</button></div>
+        </div>
+        <div class="data-meta"><span id="data-meta" role="status" aria-live="polite"></span><span>Klinik = fasilitas · Total tenaga = empat profesi</span></div>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Tabel data kesehatan; geser horizontal pada layar kecil">
+          <table id="data-table"><caption class="sr-only">Data kesehatan kecamatan Kabupaten Pati, Juli 2026. Aktifkan judul kolom untuk mengurutkan.</caption><thead><tr></tr></thead><tbody><tr class="empty-row"><td colspan="8">Menyiapkan dataset…</td></tr></tbody></table>
+        </div>
+        <div class="data-pagination"><span class="small muted">Ekspor dan cetak mencakup seluruh hasil filter, bukan hanya halaman ini.</span><nav class="pager" id="data-pagination" aria-label="Halaman tabel"></nav></div>
+        <p class="source-line">Sumber: <span data-source></span></p>
+        <p class="note warn"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>Margorejo: perawat 325 — <strong>perlu diperiksa kembali</strong>. Nilai ditampilkan sesuai sumber tanpa perubahan.</span></p>
+      </div>
+    </section>
+
+    <section id="metodologi" aria-labelledby="method-title">
+      <div class="container method-layout">
+        <div class="section-head reveal"><p class="eyebrow">05 / Metodologi</p><h2 id="method-title">Dari atribut menjadi informasi.</h2><p>Lima tahap kerja untuk menjaga keterlacakan data dan membedakan hasil analisis dari keterbatasannya.</p><p class="method-note">Tidak ada koordinat, luas wilayah, populasi, atau data historis yang diasumsikan.</p></div>
+        <ol class="steps">
+          <li class="card step"><span class="step-num">01</span><div><h3>Pengumpulan Data</h3><p>Menggunakan tabel atribut QGIS layer batas kecamatan, edisi Juli 2026, sesuai dataset yang diberikan.</p></div></li>
+          <li class="card step"><span class="step-num">02</span><div><h3>Pengolahan Spasial</h3><p>Menyiapkan kecocokan nama kecamatan sebagai kunci penggabungan, lalu mengekspor layer batas kecamatan ke peta interaktif QGIS2web.</p></div></li>
+          <li class="card step"><span class="step-num">03</span><div><h3>Penyiapan Dataset</h3><p>Memisahkan empat kategori tenaga dari fasilitas klinik, menghitung total, dan mempertahankan penanda verifikasi Margorejo.</p></div></li>
+          <li class="card step"><span class="step-num">04</span><div><h3>Analisis Statistik</h3><p>Menghitung total, rata-rata, proporsi, peringkat, korelasi Pearson, dan regresi linier deskriptif tanpa inferensi sebab-akibat.</p></div></li>
+          <li class="card step"><span class="step-num">05</span><div><h3>Visualisasi WebGIS</h3><p>Menyajikan grafik dan tabel dari satu sumber data, serta menyediakan iframe untuk integrasi peta yang dapat diverifikasi.</p></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="tim" class="section--alt" aria-labelledby="team-title"><div class="container"><div class="section-head center reveal"><p class="eyebrow">06 / Tim Peneliti</p><h2 id="team-title">Kolaborasi di balik studi</h2><p>Profil peneliti di balik penyusunan WebGIS ini.</p></div><div class="team-grid" id="team-cards"></div></div></section>
+
+    <section id="rekomendasi" aria-labelledby="recommendation-title"><div class="container"><div class="section-head reveal"><p class="eyebrow">07 / Catatan &amp; Rekomendasi</p><h2 id="recommendation-title">Baca dengan konteks.</h2><p>Catatan berikut dihasilkan dari dataset. Jumlah bukan ukuran kecukupan atau mutu layanan; rekomendasi kebijakan memerlukan data kebutuhan dan kapasitas tambahan.</p></div><div class="grid grid-2" id="recommendation-cards"></div><dl class="project-info" id="project-info"></dl></div></section>
+
+    <section id="kontak" class="section--alt" aria-labelledby="contact-title">
+      <div class="container contact-grid">
+        <div><p class="eyebrow">08 / Kontak</p><h2 id="contact-title">Ada catatan<br>tentang data ini?</h2><p class="muted">Kirim masukan, pertanyaan, atau koreksi sumber. Pesan akan disiapkan di aplikasi email Anda; situs ini tidak menyimpan atau mengirim pesan melalui server.</p><div class="contact-list"><div class="contact-item"><i class="fa-regular fa-envelope" aria-hidden="true"></i><div><div class="k">Email tim</div><div class="v" id="contact-email-label">Belum dikonfigurasi</div></div></div><div class="contact-item"><i class="fa-solid fa-location-dot" aria-hidden="true"></i><div><div class="k">Wilayah studi</div><div class="v">Kabupaten Pati, Jawa Tengah</div></div></div></div></div>
+        <div class="card card-pad"><form class="form" id="contact-form" novalidate>
+          <div class="form-row">
+            <div class="field"><label for="contact-name">Nama <span class="req">*</span></label><input id="contact-name" name="name" autocomplete="name" required minlength="2" maxlength="100" aria-describedby="name-error"><span class="error-msg" id="name-error">Isi nama minimal 2 karakter.</span></div>
+            <div class="field"><label for="contact-email">Email <span class="req">*</span></label><input id="contact-email" name="email" type="email" autocomplete="email" required maxlength="254" aria-describedby="email-error"><span class="error-msg" id="email-error">Isi alamat email yang valid.</span></div>
+          </div>
+          <div class="field"><label for="contact-message">Pesan <span class="req">*</span></label><textarea id="contact-message" name="message" required minlength="10" maxlength="3000" rows="5" aria-describedby="message-error"></textarea><span class="error-msg" id="message-error">Isi pesan 10–3.000 karakter.</span></div>
+          <p class="note" id="contact-config-note"><i class="fa-solid fa-circle-info" aria-hidden="true"></i><span>Alamat tujuan belum diisi. Atur CONTACT_EMAIL di js/data.js untuk mengaktifkan pengiriman melalui aplikasi email.</span></p>
+          <button type="submit" class="btn btn-primary"><i class="fa-regular fa-paper-plane" aria-hidden="true"></i> Siapkan Email</button>
+          <p class="small muted">Anda tetap perlu menekan Kirim di aplikasi email. Tidak ada pesan yang dikirim otomatis.</p>
+          <div id="contact-status" class="alert" role="status" aria-live="polite"></div>
+        </form></div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="container"><div class="footer-grid">
+    <div><h3>SIG KESEHATAN KABUPATEN PATI</h3><p>Sistem Informasi Geografis Persebaran Fasilitas dan Tenaga Kesehatan Kabupaten Pati.</p><p class="small">Studi kasus akademik, bukan layanan resmi pemerintah.</p></div>
+    <nav class="footer-nav" aria-label="Navigasi footer"><h4>Jelajahi</h4><ul><li><a href="#beranda">Beranda</a></li><li><a href="#latar-belakang">Latar Belakang</a></li><li><a href="#peta">Peta</a></li><li><a href="#analisis">Analisis</a></li><li><a href="#data">Data</a></li><li><a href="#metodologi">Metodologi</a></li><li><a href="#tim">Tim</a></li><li><a href="#kontak">Kontak</a></li></ul></nav>
+    <div><h4>Sumber data</h4><p data-source></p><p class="small">Angka ditampilkan sesuai dataset yang diberikan. Verifikasi diperlukan sebelum penggunaan lebih lanjut.</p></div>
+  </div><div class="footer-bottom"><span>© <span id="footer-year">2026</span> SIG Kesehatan Kabupaten Pati.</span><span>Data terbaca. Konteks terjaga.</span></div></div></footer>
+  <button class="back-to-top" id="back-to-top" type="button" aria-label="Kembali ke atas"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+  <div class="modal-backdrop" id="detail-modal" aria-hidden="true" inert>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="detail-modal-title" aria-describedby="detail-modal-sub">
+      <div class="modal-head"><div><p class="card-label">Detail kecamatan</p><h3 id="detail-modal-title">Detail</h3><p class="sub" id="detail-modal-sub"></p></div><button class="modal-close" id="detail-modal-close" type="button" aria-label="Tutup detail"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button></div><div class="modal-body" id="detail-modal-body"></div>
+    </div>
+  </div>
+</body>
+</html>
