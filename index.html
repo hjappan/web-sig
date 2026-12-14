@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="WebGIS persebaran fasilitas dan tenaga kesehatan di 21 kecamatan Kabupaten Pati. Dataset QGIS edisi Juli 2026.">
+  <meta name="description" content="Pemetaan persebaran klinik dan tenaga kesehatan di Kabupaten Pati dengan Sistem Informasi Geografis. Dataset QGIS edisi Juli 2026.">
   <meta name="theme-color" content="#14532D">
-  <title>SIG KESEHATAN KABUPATEN PATI</title>
+  <title>PEMETAAN PERSEBARAN KLINIK DAN TENAGA KESEHATAN DI KABUPATEN PATI DENGAN SISTEM INFORMASI GEOGRAFIS</title>
   <link rel="icon" href="data:,">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -43,9 +43,14 @@
       <div class="nav-links" id="nav-links">
         <a href="#beranda" class="is-active" aria-current="page">Beranda</a>
         <a href="#latar-belakang">Latar Belakang</a>
-        <a href="#peta">Peta</a>
-        <a href="#analisis">Analisis</a>
-        <a href="#data">Data</a>
+        <div class="nav-item has-submenu">
+          <a href="#peta" class="nav-parent" aria-expanded="false" aria-controls="submenu-peta">Peta <i class="fa-solid fa-chevron-down nav-caret" aria-hidden="true"></i></a>
+          <div class="nav-submenu" id="submenu-peta">
+            <a href="#peta"><i class="fa-regular fa-map" aria-hidden="true"></i><span>Peta Tematik</span></a>
+            <a href="#analisis"><i class="fa-solid fa-chart-column" aria-hidden="true"></i><span>Analisis Statistik</span></a>
+            <a href="#data"><i class="fa-solid fa-table-list" aria-hidden="true"></i><span>Data Atribut</span></a>
+          </div>
+        </div>
         <a href="#metodologi">Metodologi</a>
         <a href="#tim">Tim</a>
         <a href="#kontak">Kontak</a>
@@ -58,14 +63,14 @@
     </nav>
   </header>
   <main id="main">
-    <noscript><p class="note warn container">Aktifkan JavaScript untuk melihat dataset, grafik, dan menggunakan fitur interaktif. Peta tetap dapat dibuka melalui peta/index.html.</p></noscript>
+    <noscript><p class="note warn container">Aktifkan JavaScript untuk melihat dataset, grafik, dan menggunakan fitur interaktif. Peta tetap dapat dibuka melalui folder peta/.</p></noscript>
     <p id="app-error" class="alert err container" role="alert"></p>
 
     <section id="beranda" class="hero" aria-labelledby="hero-title">
       <div class="container hero-grid">
         <div class="hero-copy reveal">
           <p class="eyebrow">WebGIS · Analisis Spasial</p>
-          <h1 id="hero-title">Informasi Geografis Kesehatan <span class="hero-place">Kabupaten Pati</span></h1>
+          <h1 id="hero-title">Pemetaan Persebaran Klinik dan Tenaga Kesehatan <span class="hero-place">Kabupaten Pati</span></h1>
           <p class="lead">Sistem Informasi Geografis Persebaran Fasilitas dan Tenaga Kesehatan Kabupaten Pati.</p>
           <p class="muted">Kenali persebaran tenaga kesehatan, bandingkan antar-kecamatan, dan telusuri data dalam satu ruang informasi yang terbuka.</p>
           <form id="hero-detail-form" class="hero-select">
@@ -118,17 +123,16 @@
 
     <section id="peta" class="section--alt" aria-labelledby="map-title">
       <div class="container">
-        <div class="section-head reveal"><p class="eyebrow">02 / Peta Interaktif</p><h2 id="map-title">Peta Persebaran Kesehatan Kabupaten Pati</h2><p>Peta interaktif hasil ekspor QGIS2web dari layer batas kecamatan. Gunakan kontrol layer, pencarian, dan popup untuk menelusuri data per wilayah.</p></div>
+        <div class="section-head reveal"><p class="eyebrow">02 / Peta Interaktif</p><h2 id="map-title">Peta Persebaran Kesehatan Kabupaten Pati</h2><p>Lima peta tematik terpisah — satu peta per kategori data. Pilih peta di bawah; setiap peta menampilkan klasifikasi wilayah berdasarkan nilai kategorinya.</p></div>
         <div class="card map-panel">
-          <form class="map-toolbar" id="map-filters" aria-describedby="map-filter-note">
-            <div class="field"><label for="map-kecamatan">Kecamatan</label><select class="select" id="map-kecamatan"><option value="">Semua kecamatan</option></select></div>
-            <div class="field"><label for="map-facility">Jenis Fasilitas</label><select class="select" id="map-facility"><option value="">Semua fasilitas</option><option value="klinik">Klinik</option></select></div>
-            <div class="field"><label for="map-profession">Tenaga Kesehatan</label><select class="select" id="map-profession"><option value="">Semua kategori</option><option value="medis">Medis</option><option value="perawat">Perawat</option><option value="bidan">Bidan</option><option value="farmasi">Farmasi</option></select></div>
-            <button type="reset" class="btn btn-outline"><i class="fa-solid fa-rotate-left" aria-hidden="true"></i> Reset</button>
+          <form class="map-toolbar map-switcher" id="map-filters" aria-describedby="map-filter-note">
+            <div class="field map-switch-field"><label for="map-select">Pilih peta tematik</label><select class="select" id="map-select"></select></div>
+            <button type="reset" class="btn btn-outline" id="map-reset"><i class="fa-solid fa-rotate-left" aria-hidden="true"></i> Reset</button>
+            <a class="btn btn-ghost map-fullscreen" id="map-fullscreen" href="peta/medis/index.html" target="_blank" rel="noopener">Buka layar penuh <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
           </form>
-          <p class="note" id="map-filter-note" role="status"><i class="fa-solid fa-circle-info" aria-hidden="true"></i><span>Filter terhubung ke peta: pilih kecamatan untuk memperbesar wilayah, atau pilih fasilitas/tenaga untuk menampilkan layer terkait. Reset mengembalikan tampilan penuh.</span></p>
-          <div class="map-iframe-wrap"><iframe id="map-frame" src="peta/index.html" title="Peta interaktif SIG kesehatan Kabupaten Pati" loading="lazy"></iframe></div>
-          <div class="map-caption"><span><i class="fa-regular fa-map" aria-hidden="true"></i> Peta aktif · ekspor QGIS2web</span><a class="text-link" href="peta/index.html" target="_blank" rel="noopener">Buka peta layar penuh <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></div>
+          <p class="note" id="map-filter-note" role="status"><i class="fa-solid fa-circle-info" aria-hidden="true"></i><span>Setiap peta memakai klasifikasi warna (rendah → sangat tinggi) sesuai rentang nilai kategori. Gunakan legenda dan popup di dalam peta untuk melihat angka tiap kecamatan.</span></p>
+          <div class="map-iframe-wrap"><iframe id="map-frame" src="peta/medis/index.html" title="Peta tematik kesehatan Kabupaten Pati" loading="lazy"></iframe></div>
+          <div class="map-caption"><span id="map-caption-label"><i class="fa-solid fa-layer-group" aria-hidden="true"></i> Peta tematik · tenaga medis</span><span class="small muted">Sumber: layer batas kecamatan, edisi Juli 2026</span></div>
         </div>
       </div>
     </section>
@@ -198,10 +202,10 @@
         <div class="section-head reveal"><p class="eyebrow">05 / Metodologi</p><h2 id="method-title">Dari atribut menjadi informasi.</h2><p>Lima tahap kerja untuk menjaga keterlacakan data dan membedakan hasil analisis dari keterbatasannya.</p><p class="method-note">Tidak ada koordinat, luas wilayah, populasi, atau data historis yang diasumsikan.</p></div>
         <ol class="steps">
           <li class="card step"><span class="step-num">01</span><div><h3>Pengumpulan Data</h3><p>Menggunakan tabel atribut QGIS layer batas kecamatan, edisi Juli 2026, sesuai dataset yang diberikan.</p></div></li>
-          <li class="card step"><span class="step-num">02</span><div><h3>Pengolahan Spasial</h3><p>Menyiapkan kecocokan nama kecamatan sebagai kunci penggabungan, lalu mengekspor layer batas kecamatan ke peta interaktif QGIS2web.</p></div></li>
+          <li class="card step"><span class="step-num">02</span><div><h3>Pengolahan Spasial</h3><p>Menyiapkan kecocokan nama kecamatan sebagai kunci penggabungan, lalu mengekspor layer batas kecamatan menjadi lima peta tematik terpisah.</p></div></li>
           <li class="card step"><span class="step-num">03</span><div><h3>Penyiapan Dataset</h3><p>Memisahkan empat kategori tenaga dari fasilitas klinik, menghitung total, dan mempertahankan penanda verifikasi Margorejo.</p></div></li>
           <li class="card step"><span class="step-num">04</span><div><h3>Analisis Statistik</h3><p>Menghitung total, rata-rata, proporsi, peringkat, korelasi Pearson, dan regresi linier deskriptif tanpa inferensi sebab-akibat.</p></div></li>
-          <li class="card step"><span class="step-num">05</span><div><h3>Visualisasi WebGIS</h3><p>Menyajikan grafik dan tabel dari satu sumber data, serta menyediakan iframe untuk integrasi peta yang dapat diverifikasi.</p></div></li>
+          <li class="card step"><span class="step-num">05</span><div><h3>Visualisasi WebGIS</h3><p>Menyajikan grafik dan tabel dari satu sumber data, serta peta tematik yang dapat dipilih sesuai kategori.</p></div></li>
         </ol>
       </div>
     </section>
@@ -228,7 +232,7 @@
     </section>
   </main>
   <footer class="site-footer"><div class="container"><div class="footer-grid">
-    <div><h3>SIG KESEHATAN KABUPATEN PATI</h3><p>Sistem Informasi Geografis Persebaran Fasilitas dan Tenaga Kesehatan Kabupaten Pati.</p><p class="small">Studi kasus akademik, bukan layanan resmi pemerintah.</p></div>
+    <div><h3>Pemetaan Persebaran Klinik dan Tenaga Kesehatan di Kabupaten Pati</h3><p>Sistem Informasi Geografis Persebaran Fasilitas dan Tenaga Kesehatan Kabupaten Pati.</p><p class="small">Studi kasus akademik, bukan layanan resmi pemerintah.</p></div>
     <nav class="footer-nav" aria-label="Navigasi footer"><h4>Jelajahi</h4><ul><li><a href="#beranda">Beranda</a></li><li><a href="#latar-belakang">Latar Belakang</a></li><li><a href="#peta">Peta</a></li><li><a href="#analisis">Analisis</a></li><li><a href="#data">Data</a></li><li><a href="#metodologi">Metodologi</a></li><li><a href="#tim">Tim</a></li><li><a href="#kontak">Kontak</a></li></ul></nav>
     <div><h4>Sumber data</h4><p data-source></p><p class="small">Angka ditampilkan sesuai dataset yang diberikan. Verifikasi diperlukan sebelum penggunaan lebih lanjut.</p></div>
   </div><div class="footer-bottom"><span>© <span id="footer-year">2026</span> SIG Kesehatan Kabupaten Pati.</span><span>Data terbaca. Konteks terjaga.</span></div></div></footer>

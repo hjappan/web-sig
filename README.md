@@ -1,8 +1,8 @@
-# SIG KESEHATAN KABUPATEN PATI
+# PEMETAAN PERSEBARAN KLINIK DAN TENAGA KESEHATAN DI KABUPATEN PATI DENGAN SISTEM INFORMASI GEOGRAFIS
 
-Sistem Informasi Geografis Persebaran Fasilitas dan Tenaga Kesehatan Kabupaten Pati.
+Pemetaan persebaran klinik dan tenaga kesehatan di Kabupaten Pati dengan Sistem Informasi Geografis.
 WebGIS satu halaman (one-page) berbasis HTML5, CSS3, dan JavaScript Vanilla (ES6+),
-dengan peta interaktif hasil ekspor QGIS2web (OpenLayers).
+dengan lima peta tematik hasil ekspor QGIS2web (Leaflet) — satu peta per kategori data.
 
 > Studi kasus akademik. Bukan portal resmi pemerintah. Data bersifat deskriptif.
 
@@ -12,10 +12,11 @@ dengan peta interaktif hasil ekspor QGIS2web (OpenLayers).
 web qgis/
 ├── index.html          # Halaman utama (one-page, navigasi anchor)
 ├── peta/
-│   ├── index.html      # Peta interaktif (ekspor QGIS2web / OpenLayers)
-│   ├── layers/         # Data GeoJSON + definisi layer
-│   ├── styles/         # Style & legenda per layer
-│   └── resources/      # Pustaka OpenLayers, qgis2web, kontrol
+│   ├── medis/          # Peta tematik tenaga medis (Leaflet)
+│   ├── perawat/        # Peta tematik perawat
+│   ├── bidan/          # Peta tematik bidan
+│   ├── farmasi/        # Peta tematik tenaga farmasi
+│   └── klinik/         # Peta tematik klinik (fasilitas)
 ├── css/
 │   ├── style.css       # Token desain, dasar, hero, footer
 │   ├── components.css  # Navbar, kartu, grafik, tabel, modal, form
@@ -34,7 +35,8 @@ web qgis/
 
 1. Buka folder proyek di **VS Code**.
 2. Klik kanan `index.html` → **Open with Live Server** (ekstensi Live Server).
-3. Buka `peta/index.html` dengan cara yang sama untuk peta layar penuh.
+3. Peta tematik (mis. `peta/medis/index.html`) dapat dibuka sendiri-sendiri,
+   atau dipilih lewat dropdown di bagian **Peta** halaman utama.
 
 Tanpa Live Server, buka `index.html` langsung di browser — sebagian besar fitur
 tetap berjalan, tetapi beberapa perilaku (mis. iframe) lebih stabil lewat server lokal.
@@ -42,8 +44,8 @@ tetap berjalan, tetapi beberapa perilaku (mis. iframe) lebih stabil lewat server
 ### Catatan Live Server
 
 - Pastikan folder yang dibuka adalah folder proyek ini (bukan subfolder).
-- Peta dimuat lewat `<iframe src="peta/index.html">`; pastikan `peta/` ikut
-  tersaji oleh server agar layer dan legenda tidak 404.
+- Peta dimuat lewat `<iframe src="peta/<kategori>/index.html">`; pastikan `peta/`
+  ikut tersaji oleh server agar layer dan legenda tidak 404.
 
 ## Data
 
@@ -69,35 +71,35 @@ Semua angka dan konfigurasi ada di `js/data.js`:
 | `TEAM` | Nama, peran, NPM, program studi anggota tim (saat ini 1 peneliti) |
 | `CONTACT_EMAIL` | Alamat tujuan formulir kontak (mailto). Kosong = tombol menampilkan pemberitahuan |
 
-## Peta interaktif (peta/index.html)
+## Peta tematik terpisah (peta/)
 
-Peta adalah hasil ekspor **QGIS2web** (OpenLayers) dari layer batas kecamatan.
-Isi `peta/` jangan diubah manual kecuali Anda tahu apa yang Anda lakukan —
-file `layers/*.js`, `styles/*.js`, dan `resources/` saling bergantung.
+Lima peta tematik hasil ekspor **QGIS2web (Leaflet)** — satu peta per kategori:
+
+| Folder | Klasifikasi |
+|---|---|
+| `peta/medis/` | Tenaga medis (rendah → sangat tinggi) |
+| `peta/perawat/` | Perawat |
+| `peta/bidan/` | Bidan |
+| `peta/farmasi/` | Tenaga farmasi |
+| `peta/klinik/` | Klinik (fasilitas) |
+
+Halaman utama memuatnya lewat `<iframe>` dan menyediakan pemilih peta
+(`map-select` di `js/app.js`); ganti pilihan → iframe memuat peta kategori
+tersebut. Tombol "Buka layar penuh" membuka `peta/<kategori>/index.html`.
+
+Isi tiap folder peta jangan diubah manual kecuali Anda tahu apa yang Anda
+lakukan — file `data/*.js`, `legend/`, `css/`, dan `js/` saling bergantung.
 
 ### Cara mengintegrasikan ulang peta dari QGIS
 
 1. Di QGIS, siapkan proyek dengan layer batas kecamatan (atribut: `WADMKC`,
    `Medis`, `perawat`, `bidan`, `farmasi`, `klinik`).
-2. Menu **Web → qgis2web → Create a web map**.
-3. Atur preferensi (tampilkan popup semua field, aktifkan layer switcher,
-   pencarian, dan geolokasi sesuai kebutuhan), lalu **Export**.
-4. Salin isi folder hasil ekspor ke `peta/` (timpa `index.html`, `layers/`,
-   `styles/`, `resources/`).
-5. Pastikan `peta/index.html` tetap memuat `resources/`, `layers/`, dan
-   `styles/` dengan path relatif seperti saat ini.
-
-### Jika ingin memakai Leaflet
-
-1. Ganti isi `peta/index.html` dengan halaman Leaflet (CDN `leaflet.js` +
-   `leaflet.css`).
-2. Konversi layer batas kecamatan ke GeoJSON (QGIS: kanan layer → Export →
-   Save Features As… → GeoJSON).
-3. Muat GeoJSON dengan `L.geoJSON(...)` dan beri style choropleth per kolom
-   (mis. `klinik`) dengan `style: (feature) => ({ fillColor: ... })`.
-4. Tambahkan `L.control.layers` untuk layer medis/perawat/bidan/farmasi/klinik,
-   popup berisi atribut, dan `L.control.scale`.
-5. Halaman utama tetap memuatnya lewat `<iframe src="peta/index.html">`.
+2. Menu **Web → qgis2web → Create a web map** (format Leaflet), ekspor
+   per kategori tema (graduated pada kolom yang diinginkan).
+3. Salin isi tiap folder hasil ekspor ke `peta/<kategori>/` (timpa).
+4. Jalankan penggantian kecil pada `peta/<kategori>/index.html`: `http://` →
+   `https://` untuk tile & Font Awesome, isi `<title>`, dan `lang="id"`
+   seperti saat ini.
 
 ## Fitur halaman utama
 
@@ -106,10 +108,9 @@ file `layers/*.js`, `styles/*.js`, dan `resources/` saling bergantung.
 - **Beranda**: dropdown kecamatan → modal detail, komposisi tenaga, kecamatan
   terbanyak.
 - **Latar Belakang**: 4 counter animasi, 3 tujuan, 5 parameter.
-- **Peta**: iframe ke `peta/index.html` + filter yang terhubung: pilih
-  kecamatan untuk memperbesar wilayahnya di peta, pilih fasilitas/tenaga
-  untuk menampilkan layer terkait, Reset mengembalikan tampilan penuh
-  (komunikasi via `postMessage` ke iframe).
+- **Peta**: pemilih peta tematik (Medis, Perawat, Bidan, Farmasi, Klinik) yang
+  memuat `peta/<kategori>/index.html` ke iframe; tombol "Buka layar penuh"
+  dan Reset.
 - **Analisis**: KPI otomatis, scatter klinik vs tenaga dengan korelasi Pearson
   (r), R², persamaan regresi, dan sensitivitas tanpa Pati; bar tenaga & klinik;
   doughnut komposisi; stacked per kecamatan; ranking horizontal; Top 5/Bottom 5
@@ -131,7 +132,7 @@ file `layers/*.js`, `styles/*.js`, dan `resources/` saling bergantung.
 - Chart.js 4 (CDN) untuk grafik
 - Font Awesome 6 (CDN) untuk ikon
 - Google Fonts: Plus Jakarta Sans
-- OpenLayers + QGIS2web (di `peta/`) untuk peta
+- Leaflet + QGIS2web (di `peta/`) untuk lima peta tematik
 - Tanpa framework, tanpa Tailwind, tanpa backend
 
 ## Aksesibilitas & kualitas
@@ -145,5 +146,5 @@ file `layers/*.js`, `styles/*.js`, dan `resources/` saling bergantung.
 ## Lisensi & kredit
 
 - Data: tabel atribut QGIS layer batas kecamatan (edisi Juli 2026).
-- Peta: ekspor QGIS2web (OpenLayers) — atribusi qgis2web otomatis di peta.
+- Peta: ekspor QGIS2web (Leaflet) — atribusi qgis2web otomatis di peta.
 - Proyek ini untuk keperluan akademik.

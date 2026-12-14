@@ -41,6 +41,24 @@
   .nav-links a.is-active::after { display: none; }
   .nav-links a.is-active { background: var(--brand-soft); }
 
+  /* Dropdown menjadi daftar accordion di menu mobile */
+  .nav-item { display: block; }
+  .nav-item > .nav-parent { justify-content: space-between; }
+  .nav-submenu {
+    position: static;
+    transform: none;
+    min-width: 0;
+    padding: 0 0 0 14px;
+    border: 0;
+    box-shadow: none;
+    background: transparent;
+    display: none;
+    opacity: 1;
+    visibility: visible;
+  }
+  .nav-item.is-open .nav-submenu { display: grid; transform: none; }
+  .nav-submenu a { padding: 10px 14px; font-size: .88rem; }
+
   .nav-toggle { display: inline-grid; place-items: center; }
   .nav-backdrop {
     position: fixed; inset: 0; z-index: 94;

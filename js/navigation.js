@@ -28,13 +28,66 @@ window.SIG_NAV = (function () {
     document.body.style.overflow = 'hidden';
   }
 
+  function initSubmenus() {
+    const items = Array.from(document.querySelectorAll('.nav-item.has-submenu'));
+    items.forEach((item) => {
+      const trigger = item.querySelector('.nav-parent');
+      const submenuLinks = Array.from(item.querySelectorAll('.nav-submenu a'));
+      if (!trigger) return;
+      const setOpen = (open) => {
+        item.classList.toggle('is-open', open);
+        trigger.setAttribute('aria-expanded', String(open));
+      };
+      trigger.addEventListener('click', (event) => {
+        // Di menu mobile: toggle accordion. Di desktop: biarkan anchor scroll,
+        // klik ulang saat sudah aktif membuka dropdown.
+        if (window.innerWidth <= 1024) {
+          event.preventDefault();
+          setOpen(!item.classList.contains('is-open'));
+        } else if (item.classList.contains('is-open')) {
+          setOpen(false);
+        } else {
+          setOpen(true);
+        }
+      });
+      // Desktop: hover untuk membuka
+      item.addEventListener('mouseenter', () => { if (window.innerWidth > 1024) setOpen(true); });
+      item.addEventListener('mouseleave', () => { if (window.innerWidth > 1024) setOpen(false); });
+      item.addEventListener('focusout', (event) => {
+        if (!item.contains(event.relatedTarget)) setOpen(false);
+      });
+      submenuLinks.forEach((link) => link.addEventListener('click', () => setOpen(false)));
+    });
+    document.addEventListener('click', (event) => {
+      items.forEach((item) => {
+        if (!item.contains(event.target)) {
+          item.classList.remove('is-open');
+          const t = item.querySelector('.nav-parent');
+          if (t) t.setAttribute('aria-expanded', 'false');
+        }
+      });
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape') return;
+      items.forEach((item) => {
+        if (item.classList.contains('is-open')) {
+          item.classList.remove('is-open');
+          const t = item.querySelector('.nav-parent');
+          if (t) { t.setAttribute('aria-expanded', 'false'); t.focus(); }
+        }
+      });
+    });
+  }
+
   function initMenu() {
     if (!toggle || !nav) return;
     toggle.addEventListener('click', () => {
       nav.classList.contains('is-open') ? closeMenu() : openMenu();
     });
     if (backdrop) backdrop.addEventListener('click', closeMenu);
-    links.forEach((link) => link.addEventListener('click', closeMenu));
+    links.forEach((link) => link.addEventListener('click', () => {
+      if (window.innerWidth <= 1024) closeMenu();
+    }));
     document.addEventListener('keydown', (event) => {
       if (event.key === 'Escape' && nav.classList.contains('is-open')) {
         closeMenu();
@@ -44,6 +97,7 @@ window.SIG_NAV = (function () {
     window.addEventListener('resize', () => {
       if (window.innerWidth > 1024) closeMenu();
     });
+    initSubmenus();
   }
 
   function initScrollUI() {

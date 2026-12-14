@@ -92,10 +92,8 @@ window.SIG_APP = (function () {
 
   function initSelects() {
     const options = data.rows.map((r) => `<option value="${r.kecamatan}">${r.kecamatan}</option>`).join('');
-    ['hero-kecamatan', 'map-kecamatan'].forEach((id) => {
-      const select = document.getElementById(id);
-      if (select) select.insertAdjacentHTML('beforeend', options);
-    });
+    const heroSelect = document.getElementById('hero-kecamatan');
+    if (heroSelect) heroSelect.insertAdjacentHTML('beforeend', options);
     const form = document.getElementById('hero-detail-form');
     if (form) form.addEventListener('submit', (event) => {
       event.preventDefault();
@@ -106,21 +104,42 @@ window.SIG_APP = (function () {
     });
   }
 
+  const MAPS = [
+    { key: 'medis', label: 'Tenaga Medis' },
+    { key: 'perawat', label: 'Perawat' },
+    { key: 'bidan', label: 'Bidan' },
+    { key: 'farmasi', label: 'Tenaga Farmasi' },
+    { key: 'klinik', label: 'Klinik (Fasilitas)' }
+  ];
+
   function initMapFilters() {
-    const form = document.getElementById('map-filters');
+    const select = document.getElementById('map-select');
     const frame = document.getElementById('map-frame');
-    if (!form || !frame) return;
-    const send = () => {
-      frame.contentWindow.postMessage({
-        type: 'sig-filter',
-        kecamatan: document.getElementById('map-kecamatan').value,
-        facility: document.getElementById('map-facility').value,
-        profession: document.getElementById('map-profession').value
-      }, '*');
+    const fullscreen = document.getElementById('map-fullscreen');
+    const caption = document.getElementById('map-caption-label');
+    if (!select || !frame) return;
+
+    const base = 'peta/';
+    const show = (key) => {
+      const map = MAPS.find((m) => m.key === key) || MAPS[0];
+      frame.src = `${base}${map.key}/index.html`;
+      frame.title = `Peta tematik ${map.label} — Kabupaten Pati`;
+      if (fullscreen) fullscreen.href = `${base}${map.key}/index.html`;
+      if (caption) caption.innerHTML = `<i class="fa-solid fa-layer-group" aria-hidden="true"></i> Peta tematik · ${map.label.toLowerCase()}`;
     };
-    form.addEventListener('reset', () => setTimeout(send, 0));
-    frame.addEventListener('load', send);
-    form.querySelectorAll('select').forEach((select) => select.addEventListener('change', send));
+
+    select.innerHTML = MAPS.map((m) => `<option value="${m.key}">${m.label}</option>`).join('');
+    select.addEventListener('change', () => show(select.value));
+
+    const reset = document.getElementById('map-reset');
+    if (reset) {
+      reset.addEventListener('click', (event) => {
+        event.preventDefault();
+        select.value = MAPS[0].key;
+        show(MAPS[0].key);
+      });
+    }
+    show(select.value || MAPS[0].key);
   }
 
   function chartColors() {
